@@ -1,31 +1,61 @@
 @import "tailwindcss";
 
 @theme {
-  --color-background: hsl(0 0% 100%);
-  --color-foreground: hsl(240 10% 3.9%);
+  --color-background: hsl(220 20% 97%);
+  --color-foreground: hsl(224 71% 4%);
   --color-card: hsl(0 0% 100%);
-  --color-card-foreground: hsl(240 10% 3.9%);
+  --color-card-foreground: hsl(224 71% 4%);
   --color-popover: hsl(0 0% 100%);
-  --color-popover-foreground: hsl(240 10% 3.9%);
-  --color-primary: hsl(240 5.9% 10%);
-  --color-primary-foreground: hsl(0 0% 98%);
-  --color-secondary: hsl(240 4.8% 95.9%);
-  --color-secondary-foreground: hsl(240 5.9% 10%);
-  --color-muted: hsl(240 4.8% 95.9%);
-  --color-muted-foreground: hsl(240 3.8% 46.1%);
-  --color-accent: hsl(240 4.8% 95.9%);
-  --color-accent-foreground: hsl(240 5.9% 10%);
-  --color-destructive: hsl(0 84.2% 60.2%);
-  --color-destructive-foreground: hsl(0 0% 98%);
-  --color-border: hsl(240 5.9% 90%);
-  --color-input: hsl(240 5.9% 90%);
-  --color-ring: hsl(240 5.9% 10%);
-  --color-chart-1: hsl(220 70% 50%);
-  --color-chart-2: hsl(160 60% 45%);
-  --color-chart-3: hsl(30 80% 55%);
-  --color-chart-4: hsl(280 65% 60%);
-  --color-chart-5: hsl(340 75% 55%);
-  --radius: 0.5rem;
+  --color-popover-foreground: hsl(224 71% 4%);
+  --color-primary: hsl(220 90% 56%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(220 14% 96%);
+  --color-secondary-foreground: hsl(220 9% 46%);
+  --color-muted: hsl(220 14% 96%);
+  --color-muted-foreground: hsl(220 9% 46%);
+  --color-accent: hsl(262 83% 58%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-destructive: hsl(0 84% 60%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-border: hsl(220 13% 91%);
+  --color-input: hsl(220 13% 91%);
+  --color-ring: hsl(220 90% 56%);
+  --color-chart-1: hsl(220 90% 56%);
+  --color-chart-2: hsl(160 84% 39%);
+  --color-chart-3: hsl(30 95% 55%);
+  --color-chart-4: hsl(262 83% 58%);
+  --color-chart-5: hsl(340 82% 52%);
+  --color-success: hsl(160 84% 39%);
+  --radius: 0.75rem;
+}
+
+/* Dark mode theme variables */
+.dark {
+  --color-background: hsl(224 71% 4%);
+  --color-foreground: hsl(220 14% 96%);
+  --color-card: hsl(224 50% 8%);
+  --color-card-foreground: hsl(220 14% 96%);
+  --color-popover: hsl(224 50% 8%);
+  --color-popover-foreground: hsl(220 14% 96%);
+  --color-primary: hsl(220 90% 56%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(224 50% 12%);
+  --color-secondary-foreground: hsl(220 14% 80%);
+  --color-muted: hsl(224 50% 12%);
+  --color-muted-foreground: hsl(220 9% 55%);
+  --color-accent: hsl(262 83% 58%);
+  --color-accent-foreground: hsl(0 0% 100%);
+  --color-destructive: hsl(0 62% 50%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-border: hsl(224 50% 15%);
+  --color-input: hsl(224 50% 15%);
+  --color-ring: hsl(220 90% 56%);
+  --color-chart-1: hsl(220 90% 60%);
+  --color-chart-2: hsl(160 84% 45%);
+  --color-chart-3: hsl(30 95% 60%);
+  --color-chart-4: hsl(262 83% 65%);
+  --color-chart-5: hsl(340 82% 58%);
+  --color-success: hsl(160 84% 45%);
 }
 
 * {
@@ -35,4 +65,136 @@
 body {
   background-color: var(--color-background);
   color: var(--color-foreground);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+}
+
+/* Enhanced card styling */
+.card-enhanced {
+  background: linear-gradient(
+    135deg,
+    hsl(var(--color-card) / 1) 0%,
+    hsl(var(--color-card) / 0.8) 100%
+  );
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 1px 2px hsl(0 0% 0% / 0.05),
+    0 4px 6px hsl(0 0% 0% / 0.05),
+    0 10px 15px hsl(0 0% 0% / 0.03);
+  transition: box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.card-enhanced:hover {
+  box-shadow:
+    0 1px 2px hsl(0 0% 0% / 0.05),
+    0 8px 12px hsl(0 0% 0% / 0.08),
+    0 20px 25px hsl(0 0% 0% / 0.05);
+}
+
+.dark .card-enhanced {
+  background: linear-gradient(
+    135deg,
+    hsl(224 50% 10% / 0.9) 0%,
+    hsl(224 50% 8% / 0.95) 100%
+  );
+  box-shadow:
+    0 1px 2px hsl(0 0% 0% / 0.2),
+    0 4px 6px hsl(0 0% 0% / 0.15),
+    0 10px 15px hsl(0 0% 0% / 0.1),
+    inset 0 1px 0 hsl(0 0% 100% / 0.05);
+}
+
+/* Gradient summary card */
+.summary-card {
+  background: linear-gradient(135deg, hsl(220 90% 56%) 0%, hsl(262 83% 58%) 100%);
+  box-shadow:
+    0 4px 6px hsl(220 90% 40% / 0.3),
+    0 10px 20px hsl(262 83% 40% / 0.2);
+  transition: transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 8px 12px hsl(220 90% 40% / 0.35),
+    0 16px 30px hsl(262 83% 40% / 0.25);
+}
+
+/* Animated number */
+.number-display {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+/* Smooth slider track */
+.slider-enhanced [data-slot="track"] {
+  background: linear-gradient(90deg, var(--color-primary) 0%, var(--color-accent) 100%);
+}
+
+/* Input focus states */
+input:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-ring);
+  outline-offset: 2px;
+}
+
+/* Subtle animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-in {
+  animation: fadeIn 0.3s ease-out forwards;
+}
+
+/* Term button enhanced */
+.term-button {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.2s ease;
+}
+
+.term-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.term-button.active::before {
+  opacity: 1;
+}
+
+.term-button.active {
+  color: white;
+  border-color: transparent;
+}
+
+.term-button span {
+  position: relative;
+  z-index: 1;
+}
+
+/* Divider with gradient */
+.divider-gradient {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, hsl(0 0% 100% / 0.3) 50%, transparent 100%);
+}
+
+/* Enhanced term button */
+.term-button-enhanced {
+  transition: all 0.2s ease;
+}
+
+.term-button-enhanced:hover:not(.active) {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px hsl(0 0% 0% / 0.1);
+}
+
+.term-button-enhanced.active {
+  background: linear-gradient(135deg, var(--color-primary) 0%, hsl(220 90% 45%) 100%);
+  transform: translateY(-1px);
 }

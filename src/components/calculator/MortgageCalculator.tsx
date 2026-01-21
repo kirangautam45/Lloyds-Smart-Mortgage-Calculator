@@ -11,7 +11,7 @@ import { AmortizationChart } from './AmortizationChart';
 import { AmortizationTable } from './AmortizationTable';
 import { useMortgageCalculator } from '@/hooks/useMortgageCalculator';
 import { DEFAULT_INPUTS } from '@/lib/constants';
-import { ChevronDown, ChevronUp, Calculator, PieChart, TrendingUp, Table } from 'lucide-react';
+import { ChevronDown, Calculator, PieChart, TrendingUp, Table } from 'lucide-react';
 
 export function MortgageCalculator() {
   const [showAdvanced, setShowAdvanced] = useState(false);
